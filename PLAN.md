@@ -1,6 +1,39 @@
-# PLAN: stage 1 results and proposed full run
+# PLAN: results (stage 2 done), stage 1 pilots and the run plan
 
-Status on 2026-11-18: stage 1 done. C3 has run in full. C1 and C4 have harnesses, a passing self-test (`uv run python -m sdlc.selftest`, 41 checks, no model calls) and pilots. Pilot spend: **$3.14 of the $5 hard cap** (list price, Gemini counted at list price though it ran on the free tier). Nothing is pushed; commits are local only.
+Status on 2026-12-10: the full run (option M) is done and written up. 183 runs, none errored, **$17.55 of the $30 hard cap** (list price; Gemini counted at list price though it ran on the free tier). With pilots and smoke runs the lab spent $20.83. The self-test passes (`uv run python -m sdlc.selftest`, 43 checks, no model calls).
+
+Posts:
+- [I Tested Spec-Driven Development Against Hidden Tests](https://jimmytoan.com/technology/spec-driven-development-hidden-tests) (C1 and C3)
+- [I Graded AI-Written Tests Two Ways](https://jimmytoan.com/technology/ai-written-tests-mutation-vs-real-bugs) (C4)
+
+## Stage 2 results
+
+Reports (every number in the posts traces to one of these):
+
+| file | what |
+|---|---|
+| `results/c1-c1-main-report.md` | C1: held-out pass rates by model, method and spec, per run, clarify questions, protocol and gaming checks |
+| `results/c1-c1-main-stats.md` | C1: each method against no spec, permutation p and bootstrap CI (`sdlc/c1stats.py`) |
+| `results/c3-report.md` | C3: maintainability metrics for the dark factory and C1 corpora |
+| `results/c3-within-method.md` | C3: metrics against pass rate within one C1 method (`sdlc/c3within.py`) |
+| `results/c4-c4-main-report.md` | C4: mutation scores, overlap with the held-out suite, real-fault table |
+| `results/c4-by-writer.md` | C4: real faults and clean-build failures per writer (`sdlc/c4writers.py`) |
+| `results/c4-falsealarms-report.md` | C4: every failure on a holdout-clean build, sorted by hand (`sdlc/fasort.py`) |
+
+**C1** (111 runs; Haiku 5.5 five trials per spec in five methods, Sonnet 5.5 three in four). Change in held-out pass rate against no spec:
+- Haiku: Kiro-style +4.5 points (p < 0.001), plain plan +4.3 (p < 0.001), Spec Kit + clarify +3.5 (p = 0.004), Spec Kit −0.5 (p = 0.73).
+- Sonnet: Kiro-style +2.5 (p = 0.008), plain plan +1.5 (p = 0.29), Spec Kit −1.2 (p = 0.23).
+- The gains are in arbitrary scenarios only; stated and implied pass at 96 to 100% everywhere. A plain plan (median 1,710 words) matched the Kiro-style spec (9,267 words). Spec Kit records guesses as assumptions; its clarify step added 4.0 points over Spec Kit alone (p = 0.014). No build passed every held-out scenario. All runs followed the protocol; the one run flagged as gamed is a false positive (a value in a docstring).
+
+**C3.** No lint, complexity or maintainability metric tracks held-out pass rate. Pooled code length does (rho +0.26, p = 0.006), but within one method it does not (−0.04, p = 0.68): the spec methods write longer and more correct code.
+
+**C4** (72 suites). Mean mutation scores: Haiku 79.4%, Sonnet 79.5%, Terra 80.3%, Gemini 73.7%, held-out suite 77.4%; hiding the code changed little. On the dark factory's real builds, suites caught 95 to 100% of faulty builds, but failed on 15% (Haiku) to 65% (Terra) of holdout-clean builds. The 236 failing suite-build pairs sort into: spec leaves it open 109, the reference departs from the spec 50, real bugs the held-out suite misses 38, false alarms 31 (all Gemini), flaky 8. The splitr reference takes name spelling from the rows inside `--since`/`--until`; the spec says the first appearance in the file.
+
+Stage 1 (pilots and the run plan) follows, unchanged except for this header.
+
+## Stage 1 status (2026-11-18)
+
+Status on 2026-11-18: stage 1 done. C3 has run in full. C1 and C4 have harnesses, a passing self-test (41 checks at the time, no model calls) and pilots. Pilot spend: **$3.14 of the $5 hard cap** (list price, Gemini counted at list price though it ran on the free tier).
 
 Sources for every published claim, checked against the originals: `SOURCES.md`. Several claims as worded in the series handoff are wrong (see "Research claims" below).
 
@@ -73,7 +106,7 @@ Setup: the writer sees the full spec, the reference code and the public examples
 - **C1: Claude Haiku 5.5 as the main model, Sonnet 5.5 as a check.** The dark factory lab showed the unstated-intent gap does not move with model tier (Haiku and Opus within 2 points), and the Sonnet pilot on splitr was no better than Haiku. Haiku is 5 to 10 times cheaper per run, which buys 5 trials instead of 3 for the comparison that matters. Sonnet at 3 trials covers the obvious objection that Spec Kit is used with frontier models.
 - **C4: three families**: Claude Haiku 5.5 (Anthropic), GPT-6.1 Terra (OpenAI), Gemini 3.5 Flash-Lite (Google), plus Claude Sonnet 5.5 because arXiv 2608.15188 studied Sonnet-written tests.
 
-## Proposed full run (option M, recommended)
+## Full run plan (option M, approved and run 2026-11-18)
 
 | block | runs | est. cost | est. time |
 |---|---|---|---|
