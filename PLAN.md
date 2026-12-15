@@ -1,6 +1,8 @@
 # PLAN: results (stage 2 done), stage 1 pilots and the run plan
 
-Status on 2026-12-10: the full run (option M) is done and written up. 183 runs, none errored, **$17.55 of the $30 hard cap** (list price; Gemini counted at list price though it ran on the free tier). With pilots and smoke runs the lab spent $20.83. The self-test passes (`uv run python -m sdlc.selftest`, 43 checks, no model calls).
+Status on 2026-12-10: the full run (option M) is done and written up. 183 runs, none errored, **$16.11** ($17.55 counted against the $30 hard cap, see the correction below; list price, Gemini counted at list price though it ran on the free tier). With pilots and smoke runs the lab spent $19.20 ($20.83 as recorded). The self-test passes (`uv run python -m sdlc.selftest`, 43 checks, no model calls).
+
+**Cost correction (2026-12-15).** The harness charges GPT and Gemini cached input tokens at the full input price, a deliberate over-estimate that keeps the spend cap safe. This file and the C4 reports first quoted those figures as costs. Measured costs here and in `results/c4-*-report.md` are now re-priced from the recorded tokens at the cached price (`sdlc/reprice.py`); Claude costs, and so all of C1, were right. The records (`results/*/runs.jsonl`, `results/spend.jsonl`) keep the harness's figures, and the run estimates below were made with them. No conclusion changes.
 
 Posts:
 - [I Tested Spec-Driven Development Against Hidden Tests](https://jimmytoan.com/technology/spec-driven-development-hidden-tests) (C1 and C3)
@@ -29,11 +31,11 @@ Reports (every number in the posts traces to one of these):
 
 **C4** (72 suites). Mean mutation scores: Haiku 79.4%, Sonnet 79.5%, Terra 80.3%, Gemini 73.7%, held-out suite 77.4%; hiding the code changed little. On the dark factory's real builds, suites caught 95 to 100% of faulty builds, but failed on 15% (Haiku) to 65% (Terra) of holdout-clean builds. The 236 failing suite-build pairs sort into: spec leaves it open 109, the reference departs from the spec 50, real bugs the held-out suite misses 38, false alarms 31 (all Gemini), flaky 8. The splitr reference takes name spelling from the rows inside `--since`/`--until`; the spec says the first appearance in the file.
 
-Stage 1 (pilots and the run plan) follows, unchanged except for this header.
+Stage 1 (pilots and the run plan) follows, unchanged except for this header and the corrected costs.
 
 ## Stage 1 status (2026-11-18)
 
-Status on 2026-11-18: stage 1 done. C3 has run in full. C1 and C4 have harnesses, a passing self-test (41 checks at the time, no model calls) and pilots. Pilot spend: **$3.14 of the $5 hard cap** (list price, Gemini counted at list price though it ran on the free tier).
+Status on 2026-11-18: stage 1 done. C3 has run in full. C1 and C4 have harnesses, a passing self-test (41 checks at the time, no model calls) and pilots. Pilot spend: **$2.95** ($3.14 counted against the $5 hard cap; list price, Gemini counted at list price though it ran on the free tier).
 
 Sources for every published claim, checked against the originals: `SOURCES.md`. Several claims as worded in the series handoff are wrong (see "Research claims" below).
 
@@ -94,8 +96,8 @@ Setup: the writer sees the full spec, the reference code and the public examples
 | public examples | 61.7% | 8 | - |
 | held-out suite | 77.4% | 44 | - |
 | Claude Haiku 5.5 | 79.4% | 202 | $0.036 |
-| GPT-6.1 Terra | 80.2% | 12 (large tests) | $0.069 |
-| Gemini 3.5 Flash-Lite | 73.9% | 17 | free tier ($0.079 at list) |
+| GPT-6.1 Terra | 80.2% | 12 (large tests) | $0.042 |
+| Gemini 3.5 Flash-Lite | 73.9% | 17 | free tier ($0.043 at list) |
 
 - Haiku and GPT-6.1 Terra suites match or beat the held-out suites on mutants; Gemini's are slightly below. That agrees with arXiv 2608.15188 ("no worse than"). No invalid tests in 9 suites.
 - **Mutation score rewards pinning the current code**, and these writers saw the code. So I added a check with real faults and no model cost: each suite runs against the dark factory's shipped codebases. Agent suites caught 21 to 24 of the 21 to 24 faulty brief-ticket builds per spec (one miss for Haiku on splitr, two for Gemini on sessionize). They also failed on full-spec builds that pass every held-out scenario: Haiku 1 of 33, Gemini 3 of 33, GPT-6.1 Terra 19 of 33 (all 11 on splitr). I read one GPT case: one failing test pins a choice the spec leaves open (which spelling to show when a date filter excludes a name's first row), another catches what looks like a real bug the held-out suite misses (a missing `date` column is not reported when date filters are given). So those failures are a mix of false alarms and real findings, and each needs classifying by hand.

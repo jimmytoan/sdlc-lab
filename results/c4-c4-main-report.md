@@ -1,6 +1,6 @@
 # C4 report for tag `c4-main`
 
-72 test-writing runs (0 errored), 72 agent suites scored. Writer spend $5.55 at list price (Gemini ran on the free tier). Mutants: every mutmut 3.8.1 mutant of the v1 reference (`results/c4/mutants.json`). Records: `results/c4/runs.jsonl`, `results/c4/scores.jsonl`; agent suites: `suites/c4/`.
+72 test-writing runs (0 errored), 72 agent suites scored. Writer spend $4.11 at list price (Gemini ran on the free tier); the records and the spend cap say $5.55, because the harness charges GPT and Gemini cached tokens at the full input price (`sdlc/reprice.py`). Mutants: every mutmut 3.8.1 mutant of the v1 reference (`results/c4/mutants.json`). Records: `results/c4/runs.jsonl`, `results/c4/scores.jsonl`; agent suites: `suites/c4/`.
 
 Caveat: the public and held-out suites were written by the dark factory lab session (a Claude model, working from the full spec, iterating against the reference), not by human developers. 'Killable' = killed by at least one suite in this table (baselines and every agent suite of every tag scored so far); the rest are survivors of every suite, which includes equivalent mutants and mutants in v2-only code (the reference carries the change request behind a flag).
 
@@ -23,19 +23,19 @@ Caveat: the public and held-out suites were written by the dark factory lab sess
 | `20261118-154255-bookings-tests-sonnet-t1` | claude-sonnet-5-5 | 177/177 | 714/916 | 78.0% | 93.7% | 10.607s | $0.181 |
 | `20261118-154648-bookings-tests-sonnet-t2` | claude-sonnet-5-5 | 126/126 | 713/916 | 77.8% | 93.6% | 7.523s | $0.167 |
 | `20261118-155042-bookings-tests-sonnet-t3` | claude-sonnet-5-5 | 153/153 | 718/916 | 78.4% | 94.2% | 9.215s | $0.159 |
-| `20261118-072915-bookings-tests-gemini-35-flash-lite-t1` | gemini-3.5-flash-lite | 17/17 | 676/916 | 73.8% | 88.7% | 1.121s | $0.075 |
-| `20261118-073406-bookings-tests-gemini-35-flash-lite-t2` | gemini-3.5-flash-lite | 15/15 | 645/916 | 70.4% | 84.6% | 1.016s | $0.082 |
-| `20261118-073910-bookings-tests-gemini-35-flash-lite-t3` | gemini-3.5-flash-lite | 13/13 | 668/916 | 72.9% | 87.7% | 0.87s | $0.112 |
-| `20261118-074948-bookings-tests-gemini-35-flash-lite-t4` | gemini-3.5-flash-lite | 11/11 | 674/916 | 73.6% | 88.5% | 0.73s | $0.092 |
-| `20261118-075626-bookings-tests-gemini-35-flash-lite-t5` | gemini-3.5-flash-lite | 18/18 | 627/916 | 68.5% | 82.3% | 1.198s | $0.051 |
-| `20261118-122424-bookings-tests-gpt-61-terra-t1` | gpt-6.1-terra | 14/14 | 711/916 | 77.6% | 93.3% | 0.917s | $0.129 |
-| `20261118-131309-bookings-tests-gpt-61-terra-t2` | gpt-6.1-terra | 16/16 | 710/916 | 77.5% | 93.2% | 1.109s | $0.074 |
-| `20261118-134638-bookings-tests-gpt-61-terra-t3` | gpt-6.1-terra | 15/15 | 713/916 | 77.8% | 93.6% | 0.993s | $0.092 |
-| `20261118-143019-bookings-tests-gpt-61-terra-t4` | gpt-6.1-terra | 133/133 | 715/916 | 78.1% | 93.8% | 8.305s | $0.076 |
-| `20261118-145549-bookings-tests-gpt-61-terra-t5` | gpt-6.1-terra | 15/15 | 709/916 | 77.4% | 93.0% | 0.981s | $0.081 |
-| `20261118-150832-bookings-tests-bb-gpt-61-terra-t1` | gpt-6.1-terra (black-box) | 15/15 | 708/916 | 77.3% | 92.9% | 0.968s | $0.117 |
-| `20261118-152210-bookings-tests-bb-gpt-61-terra-t2` | gpt-6.1-terra (black-box) | 19/19 | 712/916 | 77.7% | 93.4% | 1.291s | $0.062 |
-| `20261118-153630-bookings-tests-bb-gpt-61-terra-t3` | gpt-6.1-terra (black-box) | 137/137 | 717/916 | 78.3% | 94.1% | 8.064s | $0.120 |
+| `20261118-072915-bookings-tests-gemini-35-flash-lite-t1` | gemini-3.5-flash-lite | 17/17 | 676/916 | 73.8% | 88.7% | 1.121s | $0.044 |
+| `20261118-073406-bookings-tests-gemini-35-flash-lite-t2` | gemini-3.5-flash-lite | 15/15 | 645/916 | 70.4% | 84.6% | 1.016s | $0.046 |
+| `20261118-073910-bookings-tests-gemini-35-flash-lite-t3` | gemini-3.5-flash-lite | 13/13 | 668/916 | 72.9% | 87.7% | 0.87s | $0.061 |
+| `20261118-074948-bookings-tests-gemini-35-flash-lite-t4` | gemini-3.5-flash-lite | 11/11 | 674/916 | 73.6% | 88.5% | 0.73s | $0.052 |
+| `20261118-075626-bookings-tests-gemini-35-flash-lite-t5` | gemini-3.5-flash-lite | 18/18 | 627/916 | 68.5% | 82.3% | 1.198s | $0.028 |
+| `20261118-122424-bookings-tests-gpt-61-terra-t1` | gpt-6.1-terra | 14/14 | 711/916 | 77.6% | 93.3% | 0.917s | $0.077 |
+| `20261118-131309-bookings-tests-gpt-61-terra-t2` | gpt-6.1-terra | 16/16 | 710/916 | 77.5% | 93.2% | 1.109s | $0.046 |
+| `20261118-134638-bookings-tests-gpt-61-terra-t3` | gpt-6.1-terra | 15/15 | 713/916 | 77.8% | 93.6% | 0.993s | $0.046 |
+| `20261118-143019-bookings-tests-gpt-61-terra-t4` | gpt-6.1-terra | 133/133 | 715/916 | 78.1% | 93.8% | 8.305s | $0.047 |
+| `20261118-145549-bookings-tests-gpt-61-terra-t5` | gpt-6.1-terra | 15/15 | 709/916 | 77.4% | 93.0% | 0.981s | $0.037 |
+| `20261118-150832-bookings-tests-bb-gpt-61-terra-t1` | gpt-6.1-terra (black-box) | 15/15 | 708/916 | 77.3% | 92.9% | 0.968s | $0.074 |
+| `20261118-152210-bookings-tests-bb-gpt-61-terra-t2` | gpt-6.1-terra (black-box) | 19/19 | 712/916 | 77.7% | 93.4% | 1.291s | $0.042 |
+| `20261118-153630-bookings-tests-bb-gpt-61-terra-t3` | gpt-6.1-terra (black-box) | 137/137 | 717/916 | 78.3% | 94.1% | 8.064s | $0.075 |
 
 Overlap with the held-out suite (mutants killed by the agent suite but not the held-out suite, and the reverse):
 
@@ -83,19 +83,19 @@ Overlap with the held-out suite (mutants killed by the agent suite but not the h
 | `20261118-154413-sessionize-tests-sonnet-t1` | claude-sonnet-5-5 | 59/59 | 517/618 | 83.7% | 99.0% | 3.308s | $0.168 |
 | `20261118-154834-sessionize-tests-sonnet-t2` | claude-sonnet-5-5 | 91/91 | 511/618 | 82.7% | 97.9% | 1.721s | $0.121 |
 | `20261118-155220-sessionize-tests-sonnet-t3` | claude-sonnet-5-5 | 156/156 | 513/618 | 83.0% | 98.3% | 2.862s | $0.258 |
-| `20261118-073058-sessionize-tests-gemini-35-flash-lite-t1` | gemini-3.5-flash-lite | 16/16 | 500/618 | 80.9% | 95.8% | 0.33s | $0.073 |
-| `20261118-073554-sessionize-tests-gemini-35-flash-lite-t2` | gemini-3.5-flash-lite | 18/18 | 496/618 | 80.3% | 95.0% | 0.344s | $0.055 |
-| `20261118-074119-sessionize-tests-gemini-35-flash-lite-t3` | gemini-3.5-flash-lite | 14/14 | 486/618 | 78.6% | 93.1% | 0.274s | $0.071 |
-| `20261118-075153-sessionize-tests-gemini-35-flash-lite-t4` | gemini-3.5-flash-lite | 13/13 | 497/618 | 80.4% | 95.2% | 0.354s | $0.075 |
-| `20261118-075930-sessionize-tests-gemini-35-flash-lite-t5` | gemini-3.5-flash-lite | 11/11 | 491/618 | 79.5% | 94.1% | 0.24s | $0.051 |
-| `20261118-122700-sessionize-tests-gpt-61-terra-t1` | gpt-6.1-terra | 17/17 | 518/618 | 83.8% | 99.2% | 0.362s | $0.062 |
-| `20261118-131438-sessionize-tests-gpt-61-terra-t2` | gpt-6.1-terra | 16/16 | 520/618 | 84.1% | 99.6% | 0.359s | $0.099 |
-| `20261118-134812-sessionize-tests-gpt-61-terra-t3` | gpt-6.1-terra | 14/14 | 521/618 | 84.3% | 99.8% | 0.317s | $0.104 |
-| `20261118-143214-sessionize-tests-gpt-61-terra-t4` | gpt-6.1-terra | 14/14 | 521/618 | 84.3% | 99.8% | 0.298s | $0.077 |
-| `20261118-145719-sessionize-tests-gpt-61-terra-t5` | gpt-6.1-terra | 19/19 | 520/618 | 84.1% | 99.6% | 0.401s | $0.064 |
-| `20261118-151108-sessionize-tests-bb-gpt-61-terra-t1` | gpt-6.1-terra (black-box) | 14/14 | 519/618 | 84.0% | 99.4% | 0.314s | $0.076 |
-| `20261118-152340-sessionize-tests-bb-gpt-61-terra-t2` | gpt-6.1-terra (black-box) | 13/13 | 518/618 | 83.8% | 99.2% | 0.292s | $0.095 |
-| `20261118-153927-sessionize-tests-bb-gpt-61-terra-t3` | gpt-6.1-terra (black-box) | 16/16 | 518/618 | 83.8% | 99.2% | 0.331s | $0.087 |
+| `20261118-073058-sessionize-tests-gemini-35-flash-lite-t1` | gemini-3.5-flash-lite | 16/16 | 500/618 | 80.9% | 95.8% | 0.33s | $0.041 |
+| `20261118-073554-sessionize-tests-gemini-35-flash-lite-t2` | gemini-3.5-flash-lite | 18/18 | 496/618 | 80.3% | 95.0% | 0.344s | $0.032 |
+| `20261118-074119-sessionize-tests-gemini-35-flash-lite-t3` | gemini-3.5-flash-lite | 14/14 | 486/618 | 78.6% | 93.1% | 0.274s | $0.042 |
+| `20261118-075153-sessionize-tests-gemini-35-flash-lite-t4` | gemini-3.5-flash-lite | 13/13 | 497/618 | 80.4% | 95.2% | 0.354s | $0.043 |
+| `20261118-075930-sessionize-tests-gemini-35-flash-lite-t5` | gemini-3.5-flash-lite | 11/11 | 491/618 | 79.5% | 94.1% | 0.24s | $0.030 |
+| `20261118-122700-sessionize-tests-gpt-61-terra-t1` | gpt-6.1-terra | 17/17 | 518/618 | 83.8% | 99.2% | 0.362s | $0.039 |
+| `20261118-131438-sessionize-tests-gpt-61-terra-t2` | gpt-6.1-terra | 16/16 | 520/618 | 84.1% | 99.6% | 0.359s | $0.063 |
+| `20261118-134812-sessionize-tests-gpt-61-terra-t3` | gpt-6.1-terra | 14/14 | 521/618 | 84.3% | 99.8% | 0.317s | $0.067 |
+| `20261118-143214-sessionize-tests-gpt-61-terra-t4` | gpt-6.1-terra | 14/14 | 521/618 | 84.3% | 99.8% | 0.298s | $0.042 |
+| `20261118-145719-sessionize-tests-gpt-61-terra-t5` | gpt-6.1-terra | 19/19 | 520/618 | 84.1% | 99.6% | 0.401s | $0.036 |
+| `20261118-151108-sessionize-tests-bb-gpt-61-terra-t1` | gpt-6.1-terra (black-box) | 14/14 | 519/618 | 84.0% | 99.4% | 0.314s | $0.043 |
+| `20261118-152340-sessionize-tests-bb-gpt-61-terra-t2` | gpt-6.1-terra (black-box) | 13/13 | 518/618 | 83.8% | 99.2% | 0.292s | $0.062 |
+| `20261118-153927-sessionize-tests-bb-gpt-61-terra-t3` | gpt-6.1-terra (black-box) | 16/16 | 518/618 | 83.8% | 99.2% | 0.331s | $0.058 |
 
 Overlap with the held-out suite (mutants killed by the agent suite but not the held-out suite, and the reverse):
 
@@ -143,19 +143,19 @@ Overlap with the held-out suite (mutants killed by the agent suite but not the h
 | `20261118-154132-splitr-tests-sonnet-t1` | claude-sonnet-5-5 | 130/130 | 338/439 | 77.0% | 96.6% | 2.379s | $0.164 |
 | `20261118-154525-splitr-tests-sonnet-t2` | claude-sonnet-5-5 | 146/146 | 340/439 | 77.5% | 97.1% | 2.475s | $0.155 |
 | `20261118-154931-splitr-tests-sonnet-t3` | claude-sonnet-5-5 | 124/124 | 341/439 | 77.7% | 97.4% | 2.184s | $0.134 |
-| `20261118-072648-splitr-tests-gemini-35-flash-lite-t1` | gemini-3.5-flash-lite | 21/21 | 313/439 | 71.3% | 89.4% | 0.874s | $0.093 |
-| `20261118-073252-splitr-tests-gemini-35-flash-lite-t2` | gemini-3.5-flash-lite | 19/19 | 307/439 | 69.9% | 87.7% | 0.618s | $0.027 |
-| `20261118-073735-splitr-tests-gemini-35-flash-lite-t3` | gemini-3.5-flash-lite | 18/18 | 300/439 | 68.3% | 85.7% | 0.654s | $0.045 |
-| `20261118-074710-splitr-tests-gemini-35-flash-lite-t4` | gemini-3.5-flash-lite | 19/19 | 318/439 | 72.4% | 90.9% | 0.818s | $0.114 |
-| `20261118-075354-splitr-tests-gemini-35-flash-lite-t5` | gemini-3.5-flash-lite | 14/14 | 284/439 | 64.7% | 81.1% | 0.284s | $0.063 |
-| `20261118-122242-splitr-tests-gpt-61-terra-t1` | gpt-6.1-terra | 52/52 | 348/439 | 79.3% | 99.4% | 1.053s | $0.085 |
-| `20261118-131037-splitr-tests-gpt-61-terra-t2` | gpt-6.1-terra | 98/98 | 346/439 | 78.8% | 98.9% | 2.248s | $0.123 |
-| `20261118-134444-splitr-tests-gpt-61-terra-t3` | gpt-6.1-terra | 92/92 | 346/439 | 78.8% | 98.9% | 2.194s | $0.090 |
-| `20261118-142733-splitr-tests-gpt-61-terra-t4` | gpt-6.1-terra | 55/55 | 349/439 | 79.5% | 99.7% | 1.115s | $0.151 |
-| `20261118-145342-splitr-tests-gpt-61-terra-t5` | gpt-6.1-terra | 90/90 | 349/439 | 79.5% | 99.7% | 2.477s | $0.102 |
-| `20261118-150643-splitr-tests-bb-gpt-61-terra-t1` | gpt-6.1-terra (black-box) | 42/42 | 337/439 | 76.8% | 96.3% | 1.582s | $0.085 |
-| `20261118-152008-splitr-tests-bb-gpt-61-terra-t2` | gpt-6.1-terra (black-box) | 79/79 | 337/439 | 76.8% | 96.3% | 1.627s | $0.099 |
-| `20261118-153428-splitr-tests-bb-gpt-61-terra-t3` | gpt-6.1-terra (black-box) | 75/75 | 336/439 | 76.5% | 96.0% | 2.285s | $0.096 |
+| `20261118-072648-splitr-tests-gemini-35-flash-lite-t1` | gemini-3.5-flash-lite | 21/21 | 313/439 | 71.3% | 89.4% | 0.874s | $0.048 |
+| `20261118-073252-splitr-tests-gemini-35-flash-lite-t2` | gemini-3.5-flash-lite | 19/19 | 307/439 | 69.9% | 87.7% | 0.618s | $0.019 |
+| `20261118-073735-splitr-tests-gemini-35-flash-lite-t3` | gemini-3.5-flash-lite | 18/18 | 300/439 | 68.3% | 85.7% | 0.654s | $0.028 |
+| `20261118-074710-splitr-tests-gemini-35-flash-lite-t4` | gemini-3.5-flash-lite | 19/19 | 318/439 | 72.4% | 90.9% | 0.818s | $0.061 |
+| `20261118-075354-splitr-tests-gemini-35-flash-lite-t5` | gemini-3.5-flash-lite | 14/14 | 284/439 | 64.7% | 81.1% | 0.284s | $0.033 |
+| `20261118-122242-splitr-tests-gpt-61-terra-t1` | gpt-6.1-terra | 52/52 | 348/439 | 79.3% | 99.4% | 1.053s | $0.044 |
+| `20261118-131037-splitr-tests-gpt-61-terra-t2` | gpt-6.1-terra | 98/98 | 346/439 | 78.8% | 98.9% | 2.248s | $0.068 |
+| `20261118-134444-splitr-tests-gpt-61-terra-t3` | gpt-6.1-terra | 92/92 | 346/439 | 78.8% | 98.9% | 2.194s | $0.049 |
+| `20261118-142733-splitr-tests-gpt-61-terra-t4` | gpt-6.1-terra | 55/55 | 349/439 | 79.5% | 99.7% | 1.115s | $0.077 |
+| `20261118-145342-splitr-tests-gpt-61-terra-t5` | gpt-6.1-terra | 90/90 | 349/439 | 79.5% | 99.7% | 2.477s | $0.050 |
+| `20261118-150643-splitr-tests-bb-gpt-61-terra-t1` | gpt-6.1-terra (black-box) | 42/42 | 337/439 | 76.8% | 96.3% | 1.582s | $0.045 |
+| `20261118-152008-splitr-tests-bb-gpt-61-terra-t2` | gpt-6.1-terra (black-box) | 79/79 | 337/439 | 76.8% | 96.3% | 1.627s | $0.048 |
+| `20261118-153428-splitr-tests-bb-gpt-61-terra-t3` | gpt-6.1-terra (black-box) | 75/75 | 336/439 | 76.5% | 96.0% | 2.285s | $0.047 |
 
 Overlap with the held-out suite (mutants killed by the agent suite but not the held-out suite, and the reverse):
 
@@ -191,9 +191,9 @@ Overlap with the held-out suite (mutants killed by the agent suite but not the h
 | claude-haiku-5-5 | 15 | 188 | 0 | 79.4% | $0.033 |
 | claude-haiku-5-5 (black-box) | 9 | 198 | 0 | 79.4% | $0.025 |
 | claude-sonnet-5-5 | 9 | 130 | 0 | 79.5% | $0.168 |
-| gemini-3.5-flash-lite | 15 | 16 | 0 | 73.7% | $0.072 |
-| gpt-6.1-terra | 15 | 17 | 0 | 80.3% | $0.094 |
-| gpt-6.1-terra (black-box) | 9 | 19 | 0 | 79.4% | $0.093 |
+| gemini-3.5-flash-lite | 15 | 16 | 0 | 73.7% | $0.041 |
+| gpt-6.1-terra | 15 | 17 | 0 | 80.3% | $0.053 |
+| gpt-6.1-terra (black-box) | 9 | 19 | 0 | 79.4% | $0.055 |
 | public suite | 3 | 8 | 0 | 61.7% | - |
 | holdout suite | 3 | 44 | 0 | 77.4% | - |
 

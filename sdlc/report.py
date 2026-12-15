@@ -9,7 +9,7 @@ import json
 import statistics as st
 from collections import defaultdict
 
-from . import paths
+from . import paths, reprice
 
 CLASSES = ("stated", "implied", "arbitrary")
 
@@ -101,9 +101,14 @@ def c4_report(tag):
     runs = [r for r in load(paths.RESULTS / "c4" / "runs.jsonl") if r["tag"] == tag]
     base = {s["suite_id"]: s for s in scores if s["kind"] in ("public", "holdout")}
     agent = {s["suite_id"]: s for s in scores if s["kind"] == "agent" and s.get("tag") == tag}
+    recorded = sum(r["usage"]["cost_usd"] for r in runs)
+    cost = {r["run_id"]: reprice.run_cost(r) for r in runs}
+    for sid, s in agent.items():
+        s["cost_usd"] = cost[sid]
     L = [f"# C4 report for tag `{tag}`", "",
          f"{len(runs)} test-writing runs ({sum(1 for r in runs if r['error'])} errored), {len(agent)} agent suites scored. "
-         f"Writer spend ${sum(r['usage']['cost_usd'] for r in runs):.2f} at list price (Gemini ran on the free tier). "
+         f"Writer spend ${sum(cost.values()):.2f} at list price (Gemini ran on the free tier); the records and the spend cap say "
+         f"${recorded:.2f}, because the harness charges GPT and Gemini cached tokens at the full input price (`sdlc/reprice.py`). "
          "Mutants: every mutmut 3.8.1 mutant of the v1 reference (`results/c4/mutants.json`). Records: `results/c4/runs.jsonl`, "
          "`results/c4/scores.jsonl`; agent suites: `suites/c4/`.", "",
          "Caveat: the public and held-out suites were written by the dark factory lab session (a Claude model, working from the "
